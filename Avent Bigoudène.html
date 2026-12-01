@@ -1,0 +1,348 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Avent Bigoudène</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<style>
+/* Layout : calendrier de bureau néo-brutaliste, cases en grille, broderie bigoudène en accent orange/jaune */
+:root{
+  --bg:#eef1ec; --surface:#ffffff; --ink:#15191a; --muted:#55615c; --line:#c9d1ca;
+  --orange:#f2711c; --yellow:#ffc20a; --red:#d9283f; --soft:#fff3c4; --locked:#e3e8e2;
+  --on-accent:#15191a; --badge:#ffffff; --overlay:rgba(21,25,26,.55);
+  --display:'Bricolage Grotesque','Arial Black',Arial,sans-serif;
+  --body:'DM Sans',Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#131816; --surface:#1c2320; --ink:#eef1ec; --muted:#a2afa9; --line:#34413b;
+  --orange:#ff8a3d; --yellow:#ffc933; --red:#ff5a6e; --soft:#3a3016; --locked:#1f2724;
+  --on-accent:#15191a; --badge:#eef1ec; --overlay:rgba(0,0,0,.65); color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#131816; --surface:#1c2320; --ink:#eef1ec; --muted:#a2afa9; --line:#34413b;
+  --orange:#ff8a3d; --yellow:#ffc933; --red:#ff5a6e; --soft:#3a3016; --locked:#1f2724;
+  --on-accent:#15191a; --badge:#eef1ec; --overlay:rgba(0,0,0,.65); color-scheme:dark }
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:880px;margin:0 auto;padding-block:32px 48px;display:flex;flex-direction:column;gap:28px}
+
+.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.hero{display:flex;align-items:center;gap:20px}
+.hero-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(42px,9vw,78px);line-height:.95;letter-spacing:-1.5px;margin:0;text-wrap:balance}
+h1 span{color:var(--orange)}
+.sub{font-size:clamp(17px,2.4vw,20px);font-weight:500;margin:4px 0 0}
+.badge{flex:none;width:clamp(104px,18vw,150px);aspect-ratio:120/150;max-width:100%;background:var(--badge);
+  border:2px solid var(--ink);border-right-width:6px;border-bottom-width:6px;border-radius:16px;padding:6px 8px 0;overflow:hidden}
+.badge svg{display:block;width:100%;height:100%}
+
+.broderie{height:14px;border-block:2px solid var(--ink);
+  background:radial-gradient(circle at 50% 100%,var(--orange) 5px,transparent 5.5px) 0 0/18px 14px,
+             radial-gradient(circle at 50% 0,var(--yellow) 4px,transparent 4.5px) 9px 0/18px 14px,var(--red)}
+
+.intro{max-width:62ch;margin:0;font-size:17px}
+.intro b{background:var(--soft);padding:0 3px;border-radius:3px}
+
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.count{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.progress{flex:1;min-width:120px;height:14px;border:2px solid var(--ink);border-radius:99px;background:var(--surface);overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--orange);border-right:2px solid var(--ink);transition:width .4s ease}
+.btn{font:700 14px var(--body);color:var(--ink);background:var(--surface);border:2px solid var(--ink);border-right-width:4px;border-bottom-width:4px;
+  border-radius:10px;padding:8px 14px;cursor:pointer}
+.btn:hover{background:var(--soft)}
+.btn:active{transform:translate(2px,2px);border-right-width:2px;border-bottom-width:2px}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (min-width:640px){.grid{grid-template-columns:repeat(6,1fr)}}
+@media (min-width:860px){.grid{grid-template-columns:repeat(8,1fr)}}
+.case{position:relative;aspect-ratio:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;
+  text-align:left;padding:8px 10px;cursor:pointer;font-family:var(--body);color:var(--ink);background:var(--surface);
+  border:2px solid var(--ink);border-right-width:5px;border-bottom-width:5px;border-radius:12px;transition:transform .12s ease}
+.case:hover{transform:translate(-1px,-2px)}
+.case .n{font-family:var(--display);font-weight:800;font-size:clamp(28px,6vw,40px);line-height:1}
+.case .lab{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.case.locked{background:var(--locked);border-style:dashed;border-right-width:2px;border-bottom-width:2px;cursor:default}
+.case.locked .n{color:var(--muted)}
+.case.locked:hover{transform:none}
+.case.today{background:var(--yellow);color:var(--on-accent)}
+.case.today .lab{color:var(--on-accent)}
+.case.today::after{content:"";position:absolute;inset:-7px;border:2px solid var(--orange);border-radius:16px;animation:pulse 1.8s ease-in-out infinite;pointer-events:none}
+.case.open{background:var(--orange);color:var(--on-accent)}
+.case.open .lab{color:var(--on-accent)}
+.case.open::before{content:"♥";position:absolute;top:6px;right:9px;font-size:15px;color:var(--on-accent)}
+@keyframes pulse{0%,100%{opacity:.25;transform:scale(.97)}50%{opacity:1;transform:scale(1)}}
+
+.toast{min-height:24px;font-weight:500;color:var(--muted);margin:-12px 0 0}
+
+footer{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:18px}
+footer p{margin:0;font-size:13px;color:var(--muted);max-width:46ch}
+.trio{display:flex;gap:6px}
+.trio .mini{width:46px;height:58px;background:var(--badge);border:2px solid var(--ink);border-radius:10px;padding:2px 3px 0;overflow:hidden}
+.trio svg{display:block;width:100%;height:100%}
+
+/* Fenêtre de la case */
+.overlay{position:fixed;inset:0;z-index:20;background:var(--overlay);display:flex;align-items:center;justify-content:center;
+  padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.panel{width:100%;max-width:560px;max-height:100%;overflow:auto;background:var(--surface);color:var(--ink);
+  border:2px solid var(--ink);border-right-width:7px;border-bottom-width:7px;border-radius:18px;padding:22px 22px 20px;
+  display:flex;flex-direction:column;gap:16px;animation:pop .28s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.92) translateY(10px);opacity:.2}to{transform:none;opacity:1}}
+.panel-head{display:flex;align-items:center;gap:14px}
+.panel-head .mini{width:62px;height:78px;flex:none;background:var(--badge);border:2px solid var(--ink);border-radius:12px;padding:3px 4px 0;overflow:hidden}
+.panel-head svg{display:block;width:100%;height:100%}
+.panel-head div{flex:1;min-width:0}
+.panel-head .close{flex:none;align-self:flex-start}
+.date{font-family:var(--display);font-weight:800;font-size:22px;line-height:1.1;margin:2px 0 0}
+blockquote{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(24px,5vw,32px);line-height:1.15;letter-spacing:-.5px;text-wrap:balance;
+  background:var(--soft);border-left:6px solid var(--orange);border-radius:0 12px 12px 0;padding:14px 16px}
+.field h3{margin:0 0 2px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.field p{margin:0}
+.bzh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;border:2px dashed var(--ink);border-radius:12px;padding:10px 12px}
+.bzh strong{font-family:var(--display);font-size:20px;color:var(--orange)}
+.bzh span{color:var(--muted);font-size:14px}
+.panel-foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px}
+.panel-foot .nav{display:flex;gap:8px}
+.copy{background:var(--orange);color:var(--on-accent)}
+.copy:hover{background:var(--yellow)}
+
+/* Bigoudène animée */
+.sway{transform-box:view-box;transform-origin:60px 148px;animation:sway 3.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+.coiffe{transform-box:view-box;transform-origin:60px 64px;animation:wobble 3.2s ease-in-out infinite;animation-delay:calc(var(--d,0s) + .25s)}
+.arm{transform-box:view-box;transform-origin:78px 105px;animation:wave 1.5s ease-in-out infinite;animation-delay:var(--d,0s)}
+.ribbon{transform-box:view-box;transform-origin:60px 70px;animation:flutter 1.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite;animation-delay:var(--d,0s)}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes wobble{0%,100%{transform:rotate(2.5deg)}50%{transform:rotate(-2.5deg)}}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-24deg)}}
+@keyframes flutter{0%,100%{transform:skewX(0)}50%{transform:skewX(5deg)}}
+@keyframes blink{0%,91%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion: reduce){
+  .sway,.coiffe,.arm,.ribbon,.eye,.case.today::after,.panel{animation:none}
+  .case,.progress i{transition:none}
+}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-text">
+      <span class="eyebrow">24 cases · du 1er au 24 décembre</span>
+      <h1>Avent <span>Bigoudène</span></h1>
+      <p class="sub">Un mot gentil par jour à dire à tes collègues.</p>
+    </div>
+    <div class="badge" id="logo" role="img" aria-label="Une bigoudène animée, en coiffe de dentelle, qui fait coucou">
+      <svg viewBox="0 0 120 150" aria-hidden="true">
+        <g class="sway">
+          <g class="ribbon" stroke="#15191a" stroke-width="2" stroke-linejoin="round">
+            <path d="M50 70 L44 112 L50 112 L54 72 Z" fill="#ffffff"/>
+            <path d="M70 70 L76 112 L70 112 L66 72 Z" fill="#ffffff"/>
+          </g>
+          <path d="M34 149 L40 104 Q60 92 80 104 L86 149 Z" fill="#15191a"/>
+          <path d="M44 104 Q60 96 76 104 L73 121 Q60 128 47 121 Z" fill="#f2711c" stroke="#15191a" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="52" cy="110" r="2.6" fill="#ffc20a"/><circle cx="60" cy="113" r="2.6" fill="#ffc20a"/><circle cx="68" cy="110" r="2.6" fill="#ffc20a"/>
+          <path d="M49 119 Q54 116 60 120 Q66 116 71 119" fill="none" stroke="#d9283f" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M44 132 Q60 138 76 132" fill="none" stroke="#f2711c" stroke-width="3" stroke-linecap="round"/>
+          <path d="M42 141 Q60 147 78 141" fill="none" stroke="#ffc20a" stroke-width="3" stroke-linecap="round"/>
+          <path d="M42 107 L37 131" stroke="#15191a" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="37" cy="134" r="4.5" fill="#f6c9a6" stroke="#15191a" stroke-width="2"/>
+          <g class="arm">
+            <path d="M78 106 L95 87" stroke="#15191a" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="97" cy="84" r="5" fill="#f6c9a6" stroke="#15191a" stroke-width="2"/>
+          </g>
+          <rect x="55" y="90" width="10" height="9" fill="#f6c9a6"/>
+          <circle cx="60" cy="80" r="15" fill="#f6c9a6" stroke="#15191a" stroke-width="3"/>
+          <path d="M46 74 Q60 62 74 74 Q66 69 60 70 Q54 69 46 74 Z" fill="#3b2a20"/>
+          <g class="eye"><ellipse cx="54.5" cy="80" rx="2" ry="2.6" fill="#15191a"/></g>
+          <g class="eye"><ellipse cx="65.5" cy="80" rx="2" ry="2.6" fill="#15191a"/></g>
+          <ellipse cx="50" cy="86" rx="3.6" ry="2.2" fill="#ff9aa6" opacity=".75"/>
+          <ellipse cx="70" cy="86" rx="3.6" ry="2.2" fill="#ff9aa6" opacity=".75"/>
+          <path d="M54.5 88 Q60 93 65.5 88" fill="none" stroke="#15191a" stroke-width="2.2" stroke-linecap="round"/>
+          <g class="coiffe" stroke="#15191a" stroke-linejoin="round">
+            <rect x="44" y="58" width="32" height="12" rx="5" fill="#ffffff" stroke-width="2.5"/>
+            <path d="M48 61 L46 14 Q46 5 55 5 L65 5 Q74 5 74 14 L72 61 Z" fill="#ffffff" stroke-width="3"/>
+            <g fill="none" stroke="#b9c3bc" stroke-width="1.6" stroke-linecap="round">
+              <path d="M49 18 Q54 15 60 18 Q66 21 71 18"/>
+              <path d="M49 30 Q54 27 60 30 Q66 33 71 30"/>
+              <path d="M49 42 Q54 39 60 42 Q66 45 71 42"/>
+              <path d="M49 53 Q54 50 60 53 Q66 56 71 53"/>
+            </g>
+            <g fill="#d6ddd8" stroke="none">
+              <circle cx="54" cy="24" r="1.6"/><circle cx="66" cy="24" r="1.6"/><circle cx="60" cy="36" r="1.6"/>
+              <circle cx="54" cy="47" r="1.6"/><circle cx="66" cy="47" r="1.6"/>
+            </g>
+            <path d="M44 64 L76 64" stroke="#f2711c" stroke-width="2.5"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </header>
+
+  <div class="broderie" aria-hidden="true"></div>
+
+  <p class="intro">Chaque jour, une case s'ouvre avec une phrase toute simple à glisser à un ou une collègue : à la machine à café, en fin de réunion ou par message. <b>Dix secondes, et la journée de quelqu'un change.</b> Certaines cases cachent aussi un petit mot de breton, parce que la bigoudène y tient.</p>
+
+  <div class="bar">
+    <span class="count" id="count">0 / 24 ouvertes</span>
+    <div class="progress" aria-hidden="true"><i id="fill"></i></div>
+    <button class="btn" id="reset" type="button">Tout refermer</button>
+  </div>
+
+  <div class="grid" id="grid" aria-label="Les 24 cases du calendrier"></div>
+  <p class="toast" id="toast" aria-live="polite"></p>
+
+  <footer>
+    <p>Une phrase gentille par jour, du 1er au 24 décembre. Les cases s'ouvrent à minuit, heure de Concarneau.</p>
+    <div class="trio" id="trio" aria-hidden="true"></div>
+  </footer>
+</div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="pdate">
+    <div class="panel-head">
+      <div class="mini" id="pmini" aria-hidden="true"></div>
+      <div>
+        <span class="eyebrow" id="peyebrow">Case 1</span>
+        <p class="date" id="pdate"></p>
+      </div>
+      <button class="btn close" id="close" type="button" aria-label="Fermer">✕</button>
+    </div>
+    <blockquote id="pmot"></blockquote>
+    <div class="field"><h3>Quand le dire</h3><p id="pquand"></p></div>
+    <div class="field"><h3>Le petit plus</h3><p id="pplus"></p></div>
+    <div class="bzh" id="pbzh" hidden><strong id="pbzhmot"></strong><span id="pbzhsens"></span></div>
+    <div class="panel-foot">
+      <button class="btn copy" id="copy" type="button">Copier le mot</button>
+      <div class="nav">
+        <button class="btn" id="prev" type="button">← Veille</button>
+        <button class="btn" id="next" type="button">Lendemain →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const CASES = [
+  {mot:"Merci, tu m'as vraiment simplifié la journée.", quand:"Dès qu'un collègue te dépanne, même pour un tout petit truc.", plus:"Dis précisément ce qu'il a fait : « merci pour le tableau » vaut dix « merci pour tout ».", bzh:["Trugarez","merci"]},
+  {mot:"Bonjour ! Ça fait plaisir de te voir ce matin.", quand:"En arrivant, avant même d'ouvrir ta boîte mail.", plus:"Regarde la personne dans les yeux. Un bonjour sans écran, ça se remarque.", bzh:["Demat","bonjour"]},
+  {mot:"J'aime bien travailler avec toi.", quand:"À la sortie d'une réunion qui s'est bien passée.", plus:"Pas besoin de justifier. C'est justement parce que c'est gratuit que ça fait mouche."},
+  {mot:"Ton idée de tout à l'heure était vraiment bonne.", quand:"En aparté, juste après la réunion.", plus:"La prochaine fois, redis-le devant l'équipe et cite son nom."},
+  {mot:"Je peux t'aider sur quelque chose aujourd'hui ?", quand:"Quand tu vois quelqu'un sous l'eau, les yeux rivés sur son écran.", plus:"Propose une tâche précise : « je relis ton mail ? » est plus facile à accepter."},
+  {mot:"Tu expliques super bien.", quand:"Après qu'on t'a montré un outil ou une procédure.", plus:"Ajoute ce que tu as retenu, ça prouve que tu as vraiment écouté."},
+  {mot:"On peut toujours compter sur toi, et ça se voit.", quand:"Avec la personne discrète qui fait tourner la boutique sans bruit.", plus:"Ce sont souvent celles et ceux qu'on oublie de remercier."},
+  {mot:"Ton calme fait du bien à toute l'équipe.", quand:"Un jour de rush, quand tout le monde court partout.", plus:"À dire une fois la tempête passée, pas au milieu."},
+  {mot:"Bravo pour ce dossier, il n'était pas simple.", quand:"Quand un projet pénible vient enfin d'être bouclé.", plus:"Reconnais l'effort, pas seulement le résultat."},
+  {mot:"Tu as beaucoup donné cette semaine, prends soin de toi.", quand:"En fin de journée, avec un collègue qui a enchaîné.", plus:"Un message court suffit si vous n'êtes pas au même endroit."},
+  {mot:"Je t'offre un café ?", quand:"Au milieu de la matinée, sans raison particulière.", plus:"Le mot gentil qui se boit. Il marche aussi avec un thé ou un chocolat chaud.", bzh:["Yec'hed mat","santé (même avec un café)"]},
+  {mot:"Merci d'avoir pris le temps de m'écouter.", quand:"Après avoir vidé ton sac auprès d'un collègue.", plus:"Retourne la faveur : demande-lui comment il va, lui."},
+  {mot:"Tu as toujours le mot pour faire rire, ça change tout.", quand:"Avec la personne qui détend l'atmosphère dans chaque réunion.", plus:"L'humour au bureau est un vrai travail, même s'il n'est sur aucune fiche de poste."},
+  {mot:"J'ai appris un truc grâce à toi cette semaine.", quand:"Avec un collègue plus jeune, ou dans un autre service.", plus:"Dis ce que c'était. Tout le monde aime savoir qu'il a transmis quelque chose."},
+  {mot:"Rapide et bien fait : chapeau ! Ou plutôt coiffe.", quand:"Quand un travail arrive plus tôt que prévu.", plus:"La blague de la coiffe est offerte par la bigoudène. Elle n'accepte aucune réclamation."},
+  {mot:"Tu poses toujours les bonnes questions.", quand:"Après une réunion où une question a débloqué la situation.", plus:"Ça encourage les plus timides à continuer de lever la main."},
+  {mot:"Bienvenue ! N'hésite pas si tu as besoin de quoi que ce soit.", quand:"Avec la personne arrivée récemment, ou un stagiaire.", plus:"Ajoute un conseil concret : où est la bonne machine à café, à qui demander quoi.", bzh:["Degemer mat","bienvenue"]},
+  {mot:"Je ne sais pas comment tu fais pour tout gérer.", quand:"Avec quelqu'un qui jongle entre mille sujets.", plus:"Ça peut ouvrir la discussion. Si la personne répond « moi non plus », propose ton aide."},
+  {mot:"Ta présentation était claire du début à la fin.", quand:"Juste après une présentation, pendant que le stress retombe.", plus:"Cite un passage précis qui t'a marqué.", bzh:["Brav eo !","c'est beau !"]},
+  {mot:"C'est agréable d'être dans la même équipe que toi.", quand:"N'importe quand. C'est le principe.", plus:"Les compliments qui ne servent à rien sont ceux qui font le plus plaisir."},
+  {mot:"Va déjeuner tranquille, je te couvre.", quand:"Avec le collègue qui mange devant son écran depuis trois jours.", plus:"Le mot gentil en version action. Tiens ta promesse et réponds vraiment au téléphone."},
+  {mot:"Merci pour ton aide tout au long de l'année.", quand:"À l'heure des bilans de fin d'année.", plus:"Un mot écrit à la main sur un post-it, ça se garde longtemps.", bzh:["A-greiz kalon","de tout cœur"]},
+  {mot:"Repose-toi bien pendant les fêtes, tu l'as mérité.", quand:"Au dernier « à demain » avant les congés.", plus:"Et ne lui envoie aucun mail pendant ses vacances. C'est aussi un mot gentil.", bzh:["Kenavo","au revoir"]},
+  {mot:"Joyeux Noël, et merci d'être un collègue en or.", quand:"Le 24, à toute l'équipe.", plus:"C'est la dernière case. Rendez-vous l'année prochaine pour 24 nouvelles phrases !", bzh:["Nedeleg laouen","joyeux Noël"]}
+];
+
+const KEY = "avent-bigoudene-ouvertes";
+const $ = id => document.getElementById(id);
+let opened = new Set();
+try { opened = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch(e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify([...opened])); } catch(e) {} }
+
+function parisToday(){
+  const p = {};
+  new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Paris",year:"numeric",month:"numeric",day:"numeric"})
+    .formatToParts(new Date()).forEach(x => p[x.type] = +x.value);
+  return p;
+}
+const T = parisToday();
+const unlocked = n => T.year > 2026 || (T.year === 2026 && T.month === 12 && T.day >= n);
+const isToday = n => T.year === 2026 && T.month === 12 && T.day === n;
+function dateLabel(n){
+  const s = new Date(Date.UTC(2026,11,n)).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"});
+  return n === 1 ? s.replace(" 1 ", " 1er ") : s;
+}
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+/* Copies animées de la bigoudène */
+const SVG = $("logo").innerHTML;
+function bigou(el, delay){ el.innerHTML = SVG; el.style.setProperty("--d", delay + "s"); }
+[-0.6,-1.4,-2.2].forEach(d => { const m = document.createElement("div"); m.className = "mini"; bigou(m, d); $("trio").appendChild(m); });
+bigou($("pmini"), -0.9);
+
+function render(){
+  const g = $("grid"); g.innerHTML = "";
+  for (let n = 1; n <= 24; n++){
+    const b = document.createElement("button");
+    b.type = "button";
+    const lock = !unlocked(n), op = opened.has(n);
+    b.className = "case" + (lock ? " locked" : op ? " open" : isToday(n) ? " today" : "");
+    const lab = lock ? n + " déc." : op ? "Lue" : isToday(n) ? "Ouvre-moi" : "Ouvrir";
+    b.innerHTML = `<span class="n">${n}</span><span class="lab">${lab}</span>`;
+    b.setAttribute("aria-label", lock ? `Case ${n}, s'ouvre le ${dateLabel(n)}` : `Case ${n}, ${op ? "déjà lue" : "à ouvrir"}`);
+    b.addEventListener("click", () => lock ? tease(n) : openCase(n));
+    g.appendChild(b);
+  }
+  const c = [...opened].filter(unlocked).length;
+  $("count").textContent = `${c} / 24 ouvertes`;
+  $("fill").style.width = (c / 24 * 100) + "%";
+}
+let tt;
+function tease(n){
+  $("toast").textContent = `Patience : la case ${n} s'ouvre le ${dateLabel(n)}.`;
+  clearTimeout(tt); tt = setTimeout(() => $("toast").textContent = "", 3500);
+}
+
+let cur = 0, lastFocus = null;
+function openCase(n){
+  cur = n; const c = CASES[n-1];
+  opened.add(n); save(); render();
+  $("peyebrow").textContent = `Case ${n} sur 24`;
+  $("pdate").textContent = cap(dateLabel(n));
+  $("pmot").textContent = `« ${c.mot} »`;
+  $("pquand").textContent = c.quand;
+  $("pplus").textContent = c.plus;
+  $("pbzh").hidden = !c.bzh;
+  if (c.bzh){ $("pbzhmot").textContent = c.bzh[0]; $("pbzhsens").textContent = "en breton : " + c.bzh[1]; }
+  $("prev").disabled = n === 1;
+  $("next").disabled = n === 24 || !unlocked(n+1);
+  $("copy").textContent = "Copier le mot";
+  if ($("overlay").hidden){ lastFocus = document.activeElement; $("overlay").hidden = false; $("close").focus(); }
+}
+function closeCase(){ $("overlay").hidden = true; if (lastFocus) lastFocus.focus(); }
+
+$("close").onclick = closeCase;
+$("overlay").addEventListener("click", e => { if (e.target === $("overlay")) closeCase(); });
+$("prev").onclick = () => cur > 1 && openCase(cur - 1);
+$("next").onclick = () => cur < 24 && unlocked(cur + 1) && openCase(cur + 1);
+document.addEventListener("keydown", e => {
+  if ($("overlay").hidden) return;
+  if (e.key === "Escape") closeCase();
+  if (e.key === "ArrowLeft" && !$("prev").disabled) openCase(cur - 1);
+  if (e.key === "ArrowRight" && !$("next").disabled) openCase(cur + 1);
+});
+$("copy").onclick = () => {
+  const txt = CASES[cur-1].mot;
+  const fallback = () => {
+    const r = document.createRange(); r.selectNodeContents($("pmot"));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    $("copy").textContent = "Texte sélectionné";
+  };
+  try {
+    navigator.clipboard.writeText(txt).then(() => $("copy").textContent = "Copié !", fallback);
+  } catch(e) { fallback(); }
+};
+$("reset").onclick = () => { opened.clear(); save(); render(); $("toast").textContent = "Toutes les cases sont refermées."; };
+
+render();
+</script>
+
+</body></html>
