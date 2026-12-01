@@ -131,7 +131,7 @@ blockquote{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(2
     <div class="hero-text">
       <span class="eyebrow">24 cases · du 1er au 24 décembre</span>
       <h1>Avent <span>Bigoudène</span></h1>
-      <p class="sub">Un mot gentil par jour à dire à tes collègues.</p>
+      <p class="sub">Un mot gentil par jour à dire à tes collègues. Même à ceux-là.</p>
     </div>
     <div class="badge" id="logo" role="img" aria-label="Une bigoudène animée, en coiffe de dentelle, qui fait coucou">
       <svg viewBox="0 0 120 150" aria-hidden="true">
@@ -182,7 +182,7 @@ blockquote{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(2
 
   <div class="broderie" aria-hidden="true"></div>
 
-  <p class="intro">Chaque jour, une case s'ouvre avec une phrase toute simple à glisser à un ou une collègue : à la machine à café, en fin de réunion ou par message. <b>Dix secondes, et la journée de quelqu'un change.</b> Certaines cases cachent aussi un petit mot de breton, parce que la bigoudène y tient.</p>
+  <p class="intro">Chaque jour, une case s'ouvre avec une phrase gentille à dire à un ou une collègue. Oui, gentille. Au bureau. Volontairement. <b>Ça prend dix secondes, soit moins qu'une réunion qui aurait pu être un mail, et c'est plus efficace.</b> Certaines cases cachent aussi un mot de breton, parce que la bigoudène y tient. Petit rappel : un mot gentil ne coûte rien, ne demande aucune validation hiérarchique et ne nécessite aucune réunion de cadrage. C'est sans doute la seule chose au bureau dans ce cas.</p>
 
   <div class="bar">
     <span class="count" id="count">0 / 24 ouvertes</span>
@@ -194,7 +194,7 @@ blockquote{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(2
   <p class="toast" id="toast" aria-live="polite"></p>
 
   <footer>
-    <p>Une phrase gentille par jour, du 1er au 24 décembre. Les cases s'ouvrent à minuit, heure de Concarneau.</p>
+    <p>Une phrase gentille par jour, du 1er au 24 décembre. Les cases s'ouvrent à minuit, heure de Concarneau. Aucune ne s'ouvre en avance, même si tu demandes gentiment.</p>
     <div class="trio" id="trio" aria-hidden="true"></div>
   </footer>
 </div>
@@ -225,30 +225,30 @@ blockquote{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(2
 
 <script>
 const CASES = [
-  {mot:"Merci, tu m'as vraiment simplifié la journée.", quand:"Dès qu'un collègue te dépanne, même pour un tout petit truc.", plus:"Dis précisément ce qu'il a fait : « merci pour le tableau » vaut dix « merci pour tout ».", bzh:["Trugarez","merci"]},
-  {mot:"Bonjour ! Ça fait plaisir de te voir ce matin.", quand:"En arrivant, avant même d'ouvrir ta boîte mail.", plus:"Regarde la personne dans les yeux. Un bonjour sans écran, ça se remarque.", bzh:["Demat","bonjour"]},
-  {mot:"J'aime bien travailler avec toi.", quand:"À la sortie d'une réunion qui s'est bien passée.", plus:"Pas besoin de justifier. C'est justement parce que c'est gratuit que ça fait mouche."},
-  {mot:"Ton idée de tout à l'heure était vraiment bonne.", quand:"En aparté, juste après la réunion.", plus:"La prochaine fois, redis-le devant l'équipe et cite son nom."},
-  {mot:"Je peux t'aider sur quelque chose aujourd'hui ?", quand:"Quand tu vois quelqu'un sous l'eau, les yeux rivés sur son écran.", plus:"Propose une tâche précise : « je relis ton mail ? » est plus facile à accepter."},
-  {mot:"Tu expliques super bien.", quand:"Après qu'on t'a montré un outil ou une procédure.", plus:"Ajoute ce que tu as retenu, ça prouve que tu as vraiment écouté."},
-  {mot:"On peut toujours compter sur toi, et ça se voit.", quand:"Avec la personne discrète qui fait tourner la boutique sans bruit.", plus:"Ce sont souvent celles et ceux qu'on oublie de remercier."},
-  {mot:"Ton calme fait du bien à toute l'équipe.", quand:"Un jour de rush, quand tout le monde court partout.", plus:"À dire une fois la tempête passée, pas au milieu."},
-  {mot:"Bravo pour ce dossier, il n'était pas simple.", quand:"Quand un projet pénible vient enfin d'être bouclé.", plus:"Reconnais l'effort, pas seulement le résultat."},
-  {mot:"Tu as beaucoup donné cette semaine, prends soin de toi.", quand:"En fin de journée, avec un collègue qui a enchaîné.", plus:"Un message court suffit si vous n'êtes pas au même endroit."},
-  {mot:"Je t'offre un café ?", quand:"Au milieu de la matinée, sans raison particulière.", plus:"Le mot gentil qui se boit. Il marche aussi avec un thé ou un chocolat chaud.", bzh:["Yec'hed mat","santé (même avec un café)"]},
-  {mot:"Merci d'avoir pris le temps de m'écouter.", quand:"Après avoir vidé ton sac auprès d'un collègue.", plus:"Retourne la faveur : demande-lui comment il va, lui."},
-  {mot:"Tu as toujours le mot pour faire rire, ça change tout.", quand:"Avec la personne qui détend l'atmosphère dans chaque réunion.", plus:"L'humour au bureau est un vrai travail, même s'il n'est sur aucune fiche de poste."},
-  {mot:"J'ai appris un truc grâce à toi cette semaine.", quand:"Avec un collègue plus jeune, ou dans un autre service.", plus:"Dis ce que c'était. Tout le monde aime savoir qu'il a transmis quelque chose."},
-  {mot:"Rapide et bien fait : chapeau ! Ou plutôt coiffe.", quand:"Quand un travail arrive plus tôt que prévu.", plus:"La blague de la coiffe est offerte par la bigoudène. Elle n'accepte aucune réclamation."},
-  {mot:"Tu poses toujours les bonnes questions.", quand:"Après une réunion où une question a débloqué la situation.", plus:"Ça encourage les plus timides à continuer de lever la main."},
-  {mot:"Bienvenue ! N'hésite pas si tu as besoin de quoi que ce soit.", quand:"Avec la personne arrivée récemment, ou un stagiaire.", plus:"Ajoute un conseil concret : où est la bonne machine à café, à qui demander quoi.", bzh:["Degemer mat","bienvenue"]},
-  {mot:"Je ne sais pas comment tu fais pour tout gérer.", quand:"Avec quelqu'un qui jongle entre mille sujets.", plus:"Ça peut ouvrir la discussion. Si la personne répond « moi non plus », propose ton aide."},
-  {mot:"Ta présentation était claire du début à la fin.", quand:"Juste après une présentation, pendant que le stress retombe.", plus:"Cite un passage précis qui t'a marqué.", bzh:["Brav eo !","c'est beau !"]},
-  {mot:"C'est agréable d'être dans la même équipe que toi.", quand:"N'importe quand. C'est le principe.", plus:"Les compliments qui ne servent à rien sont ceux qui font le plus plaisir."},
-  {mot:"Va déjeuner tranquille, je te couvre.", quand:"Avec le collègue qui mange devant son écran depuis trois jours.", plus:"Le mot gentil en version action. Tiens ta promesse et réponds vraiment au téléphone."},
-  {mot:"Merci pour ton aide tout au long de l'année.", quand:"À l'heure des bilans de fin d'année.", plus:"Un mot écrit à la main sur un post-it, ça se garde longtemps.", bzh:["A-greiz kalon","de tout cœur"]},
-  {mot:"Repose-toi bien pendant les fêtes, tu l'as mérité.", quand:"Au dernier « à demain » avant les congés.", plus:"Et ne lui envoie aucun mail pendant ses vacances. C'est aussi un mot gentil.", bzh:["Kenavo","au revoir"]},
-  {mot:"Joyeux Noël, et merci d'être un collègue en or.", quand:"Le 24, à toute l'équipe.", plus:"C'est la dernière case. Rendez-vous l'année prochaine pour 24 nouvelles phrases !", bzh:["Nedeleg laouen","joyeux Noël"]}
+  {mot:"Merci, tu m'as vraiment simplifié la journée.", quand:"Dès qu'un collègue te dépanne. Oui, même s'il a juste rebranché l'imprimante.", plus:"Sois précis : « merci pour le tableau » vaut dix « merci pour tout », qui veut surtout dire « merci pour rien en particulier ».", bzh:["Trugarez","merci"]},
+  {mot:"Bonjour ! Ça fait plaisir de te voir ce matin.", quand:"En arrivant, avant d'ouvrir ta boîte mail et de perdre toute envie de dire bonjour.", plus:"Lève les yeux de ton écran. Un bonjour lancé de dos ne compte que pour moitié.", bzh:["Demat","bonjour"]},
+  {mot:"J'aime bien travailler avec toi.", quand:"En sortant d'une réunion qui s'est bien passée. Il paraît que ça existe.", plus:"Ne te justifie pas. Si tu ajoutes « enfin, la plupart du temps », ça ne compte plus."},
+  {mot:"Ton idée de tout à l'heure était vraiment bonne.", quand:"En aparté, juste après la réunion où quelqu'un d'autre l'a présentée comme la sienne.", plus:"Niveau expert : la prochaine fois, rends-lui son idée devant tout le monde, avec son nom dessus."},
+  {mot:"Je peux t'aider sur quelque chose aujourd'hui ?", quand:"Quand un collègue fixe son écran avec le regard de quelqu'un qui a 147 mails non lus.", plus:"Propose un truc précis. « Si t'as besoin, hein » est la formule officielle pour ne jamais être sollicité."},
+  {mot:"Tu expliques super bien.", quand:"Après qu'on t'a montré pour la quatrième fois comment partager un dossier.", plus:"Ce serait encore plus gentil qu'il n'y ait pas de cinquième fois."},
+  {mot:"On peut toujours compter sur toi, et ça se voit.", quand:"Avec la personne discrète qui fait tourner la boutique pendant que d'autres font des slides.", plus:"Ce sont toujours celles et ceux qu'on oublie de remercier. Pas toi, pas aujourd'hui."},
+  {mot:"Ton calme fait du bien à toute l'équipe.", quand:"Un jour de rush, quand tout le monde court en criant « c'est urgent » pour des choses qui ne le sont pas.", plus:"À dire une fois la tempête passée. En plein milieu, ça ressemble à un reproche."},
+  {mot:"Bravo pour ce dossier, il n'était pas simple.", quand:"Quand le projet maudit, celui que personne ne voulait, est enfin bouclé.", plus:"Félicite l'effort. Et évite d'enchaîner avec « du coup, tu prends le suivant ? »."},
+  {mot:"Tu as beaucoup donné cette semaine, prends soin de toi.", quand:"Avec le collègue qui répondait encore à des mails à 23 h 47.", plus:"Évite de lui envoyer ce message à 23 h 48."},
+  {mot:"Je t'offre un café ?", quand:"Au milieu de la matinée, sans arrière-pensée. Vraiment sans.", plus:"Le mot gentil qui se boit. Il perd toute sa valeur si tu ajoutes « au fait, tu pourrais regarder un truc ? ».", bzh:["Yec'hed mat","santé (même avec un café)"]},
+  {mot:"Merci d'avoir pris le temps de m'écouter.", quand:"Après avoir vidé ton sac pendant vingt minutes sur un sujet qui en valait trois.", plus:"Demande-lui ensuite comment il va, lui. Et écoute la réponse jusqu'au bout."},
+  {mot:"Tu as toujours le mot pour faire rire, ça change tout.", quand:"Avec la personne qui sauve chaque réunion du coma.", plus:"L'humour au bureau est un vrai métier. Il n'apparaît ni sur la fiche de poste, ni sur la fiche de paie."},
+  {mot:"J'ai appris un truc grâce à toi cette semaine.", quand:"Avec un collègue plus jeune, ou d'un service dont tu ignorais l'existence.", plus:"Dis ce que c'était. « Plein de choses » ne trompe personne."},
+  {mot:"Rapide et bien fait : chapeau ! Ou plutôt coiffe.", quand:"Quand un travail arrive avant la date limite. Si, ça arrive.", plus:"La blague de la coiffe est offerte par la bigoudène. Elle n'accepte ni réclamation, ni retour, ni avis négatif."},
+  {mot:"Tu poses toujours les bonnes questions.", quand:"Après la réunion où une seule question a évité trois semaines de travail pour rien.", plus:"Ça encourage les timides à lever la main. Et, avec un peu de chance, ça décourage les questions qui sont en fait des monologues."},
+  {mot:"Bienvenue ! N'hésite pas si tu as besoin de quoi que ce soit.", quand:"Avec la nouvelle recrue, qui ne sait pas encore dans quoi elle s'est embarquée.", plus:"Donne-lui les vraies infos : la machine à café qui marche, la salle sans réseau, les gens à ne jamais mettre en copie.", bzh:["Degemer mat","bienvenue"]},
+  {mot:"Je ne sais pas comment tu fais pour tout gérer.", quand:"Avec la personne qui a quatre projets, deux réunions en même temps et zéro pause déjeuner.", plus:"Si elle répond « moi non plus », c'est le moment de proposer ton aide. Pas celui de changer de sujet."},
+  {mot:"Ta présentation était claire du début à la fin.", quand:"Juste après, pendant que le stress retombe et que les mains arrêtent de trembler.", plus:"Cite un passage précis. Ça prouve que tu ne lisais pas tes mails pendant.", bzh:["Brav eo !","c'est beau !"]},
+  {mot:"C'est agréable d'être dans la même équipe que toi.", quand:"N'importe quand, sauf pendant ton entretien annuel, où ça paraîtrait suspect.", plus:"Les compliments qui ne servent à rien font le plus plaisir. Les autres s'appellent du réseautage."},
+  {mot:"Va déjeuner tranquille, je te couvre.", quand:"Avec le collègue qui mange un sandwich triangle devant son écran depuis trois jours.", plus:"Le mot gentil en version action. Tiens parole et réponds vraiment au téléphone, même quand il sonne."},
+  {mot:"Merci pour ton aide tout au long de l'année.", quand:"À l'heure des bilans, entre deux tableaux d'indicateurs.", plus:"Un post-it écrit à la main se garde plus longtemps qu'un mail. Et il ne finit pas dans les spams.", bzh:["A-greiz kalon","de tout cœur"]},
+  {mot:"Repose-toi bien pendant les fêtes, tu l'as mérité.", quand:"Au dernier « à demain » avant les congés.", plus:"Et ne lui envoie aucun mail pendant ses vacances. « Pas urgent, c'est pour ton retour » reste un mail.", bzh:["Kenavo","au revoir"]},
+  {mot:"Joyeux Noël, et merci d'être un collègue en or.", quand:"Le 24, à toute l'équipe. Même à celui qui fait « répondre à tous ».", plus:"C'est la dernière case. Tu as été gentil 24 jours d'affilée : la bigoudène est fière de toi, et un peu surprise.", bzh:["Nedeleg laouen","joyeux Noël"]}
 ];
 
 const KEY = "avent-bigoudene-ouvertes";
